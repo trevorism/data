@@ -16,3 +16,8 @@ Feature: CRUD and list on an object
     When the objects are updated
     Then the objects reflect the updates
     And the two sample objects can be deleted
+
+  Scenario: Reading a protected kind is refused instead of failing
+    Given the application is alive
+    When an object of the protected kind handoffcode is requested
+    Then the request is refused with status 403

@@ -1,3 +1,9 @@
+## 1.6.2
+
+Forward a downstream data service's refusal (4xx) to the caller with its status and message, instead of answering
+500. A request for a protected kind now gets the datastore's 403. Downstream failures and lost connections still
+answer 500.
+
 ## 1.6.1
 
 Type-check the classes that call Apache HttpClient 5 at compile time, so an upgrade that removes or renames a method there

@@ -3,6 +3,7 @@ package com.trevorism.gcloud
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import com.trevorism.http.util.InvalidRequestException
 import com.trevorism.https.AppClientSecureHttpClient
 import com.trevorism.https.SecureHttpClient
 
@@ -20,6 +21,7 @@ SecureHttpClient secureHttpClient = new AppClientSecureHttpClient()
 Arbitrary dataObject1
 Arbitrary dataObject2
 List list = []
+int refusedStatus
 Gson gson = new GsonBuilder().setDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'").create()
 
 Given(/two sample objects are created/) {  ->
@@ -102,4 +104,16 @@ Then(/the objects reflect the updates/) {  ->
     assert obj2.number == 0
     assert !obj2.date
 
+}
+
+When(/an object of the protected kind {word} is requested/) { String kind ->
+    try {
+        secureHttpClient.get("${baseUrl}/object/${kind}/1")
+    } catch (InvalidRequestException e) {
+        refusedStatus = e.statusCode
+    }
+}
+
+Then(/the request is refused with status {int}/) { Integer status ->
+    assert refusedStatus == status
 }
