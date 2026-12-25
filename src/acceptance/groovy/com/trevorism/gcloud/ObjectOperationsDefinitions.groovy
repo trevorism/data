@@ -106,7 +106,7 @@ Then(/the objects reflect the updates/) {  ->
 
 }
 
-When(/an object of the protected kind (.*) is requested/) { String kind ->
+When(/an object of the protected kind {word} is requested/) { String kind ->
     try {
         secureHttpClient.get("${baseUrl}/object/${kind}/1")
     } catch (InvalidRequestException e) {
@@ -114,6 +114,6 @@ When(/an object of the protected kind (.*) is requested/) { String kind ->
     }
 }
 
-Then(/the request is refused with status (\d+)/) { String status ->
-    assert refusedStatus == status as int
+Then(/the request is refused with status {int}/) { Integer status ->
+    assert refusedStatus == status
 }
